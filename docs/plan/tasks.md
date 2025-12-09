@@ -19,133 +19,133 @@ Este plan descompone el desarrollo del MVP en **5 fases secuenciales** con **25 
 ## Fase 0: Diseño y Documentación
 
 ### Arquitectura del Sistema
-- [ ] Crear diagrama de Contexto C4 (nivel 1):
-    - [ ] Diseñar diagrama con MermaidJS en `docs/architecture/c4-context.md`
-    - [ ] Documentar actores externos (Usuario, Base de Datos SQLite)
-    - [ ] Definir alcance del sistema MVP
-- [ ] Crear diagrama de Contenedores C4 (nivel 2):
-    - [ ] Diseñar diagrama con MermaidJS en `docs/architecture/c4-containers.md`
-    - [ ] Documentar componentes: Next.js App (Frontend + Backend), Prisma ORM, SQLite
-    - [ ] Describir flujo de datos entre contenedores
+- [x] Crear diagrama de Contexto C4 (nivel 1):
+    - [x] Diseñar diagrama con MermaidJS en `docs/architecture/c4-context.md`
+    - [x] Documentar actores externos (Usuario, Base de Datos SQLite)
+    - [x] Definir alcance del sistema MVP
+- [x] Crear diagrama de Contenedores C4 (nivel 2):
+    - [x] Diseñar diagrama con MermaidJS en `docs/architecture/c4-containers.md`
+    - [x] Documentar componentes: Next.js App (Frontend + Backend), Prisma ORM, SQLite
+    - [x] Describir flujo de datos entre contenedores
 
 ### Diseño de Base de Datos
-- [ ] Crear diagrama Entidad-Relación (ER):
-    - [ ] Diseñar diagrama con MermaidJS en `docs/database/er-diagram.md`
-    - [ ] Validar contra schema Prisma existente (`src/prisma/schema.prisma`)
-    - [ ] Documentar modelos `Habit` y `HabitLog`, relaciones, tipos de datos y constraints
+- [x] Crear diagrama Entidad-Relación (ER):
+    - [x] Diseñar diagrama con MermaidJS en `docs/database/er-diagram.md`
+    - [x] Validar contra schema Prisma existente (`src/prisma/schema.prisma`)
+    - [x] Documentar modelos `Habit` y `HabitLog`, relaciones, tipos de datos y constraints
 
 ---
 
 ## Fase 1: Backend Foundations
 
 ### Tipos y Validaciones
-- [ ] Definir tipos TypeScript y esquemas Zod:
-    - [ ] Crear interfaces TypeScript en `src/types/habits.ts` (Habit, HabitLog, HabitStats) con JSDoc
-    - [ ] Crear esquemas Zod en `src/lib/validations.ts` (crear hábito, crear log, query params)
-    - [ ] Configurar inferencia TypeScript desde Zod (`z.infer<typeof schema>`)
-    - [ ] Validar alineación con Prisma schema
+- [x] Definir tipos TypeScript y esquemas Zod:
+    - [x] Crear interfaces TypeScript en `src/types/habits.ts` (Habit, HabitLog, HabitStats) con JSDoc
+    - [x] Crear esquemas Zod en `src/lib/validations.ts` (crear hábito, crear log, query params)
+    - [x] Configurar inferencia TypeScript desde Zod (`z.infer<typeof schema>`)
+    - [x] Validar alineación con Prisma schema
 
 ### Lógica de Negocio
-- [ ] Implementar funciones de cálculo de estadísticas en `src/lib/calculations.ts`:
-    - [ ] `calculateCurrentStreak()` - racha actual basada en frecuencia (daily/weekly)
-    - [ ] `calculateMaxStreak()` - racha máxima histórica
-    - [ ] `calculateCompletionRate()` - tasa de completitud porcentual
-    - [ ] `getNextExpectedDate()` - próxima fecha esperada de check-in
-    - [ ] Crear suite de tests unitarios en `src/__tests__/lib/calculations.test.ts` (mínimo 3 tests por función: caso normal, caso límite, caso error)
-    - [ ] Documentar algoritmos con JSDoc y alcanzar 100% coverage
+- [x] Implementar funciones de cálculo de estadísticas en `src/lib/calculations.ts`:
+    - [x] `calculateCurrentStreak()` - racha actual basada en frecuencia (daily/weekly)
+    - [x] `calculateMaxStreak()` - racha máxima histórica
+    - [x] `calculateCompletionRate()` - tasa de completitud porcentual
+    - [x] `getNextExpectedDate()` - próxima fecha esperada de check-in
+    - [x] Crear suite de tests unitarios en `src/__tests__/lib/calculations.test.ts` (mínimo 3 tests por función: caso normal, caso límite, caso error)
+    - [x] Documentar algoritmos con JSDoc y alcanzar 100% coverage
 
 ### API Routes - Hábitos
-- [ ] Crear endpoints CRUD para hábitos:
-    - [ ] Implementar GET `/api/habits` - listar hábitos ordenados por `createdAt`
-    - [ ] Implementar POST `/api/habits` - crear hábito con validación Zod (status 201)
-    - [ ] Implementar DELETE `/api/habits/[id]` - eliminar hábito con cascade delete (status 204)
-    - [ ] Agregar manejo de errores Prisma (404, 500) con respuestas JSON descriptivas
-    - [ ] Crear tests de integración en `src/__tests__/app/api/habits.test.ts` (happy path, validación, errores)
+- [x] Crear endpoints CRUD para hábitos:
+    - [x] Implementar GET `/api/habits` - listar hábitos ordenados por `createdAt`
+    - [x] Implementar POST `/api/habits` - crear hábito con validación Zod (status 201)
+    - [x] Implementar DELETE `/api/habits/[id]` - eliminar hábito con cascade delete (status 204)
+    - [x] Agregar manejo de errores Prisma (404, 500) con respuestas JSON descriptivas
+    - [x] Crear tests de integración en `src/__tests__/app/api/habits.test.ts` (happy path, validación, errores)
 
 ### API Routes - Check-ins
-- [ ] Crear endpoint para registrar check-ins:
-    - [ ] Implementar POST `/api/habits/[id]/logs` en `src/app/api/habits/[id]/logs/route.ts`
-    - [ ] Configurar timestamp automático con `DateTime @default(now())`
-    - [ ] Manejar constraint de unicidad `unique([habitId, completedAt])` (status 409 en duplicado)
-    - [ ] Validar existencia de hábito (404 si no existe)
-    - [ ] Crear tests de integración en `src/__tests__/app/api/logs.test.ts` (crear exitoso, duplicado, habit inexistente)
+- [x] Crear endpoint para registrar check-ins:
+    - [x] Implementar POST `/api/habits/[id]/logs` en `src/app/api/habits/[id]/logs/route.ts`
+    - [x] Configurar timestamp automático con `DateTime @default(now())`
+    - [x] Manejar constraint de unicidad `unique([habitId, completedAt])` (status 409 en duplicado)
+    - [x] Validar existencia de hábito (404 si no existe)
+    - [x] Crear tests de integración en `src/__tests__/app/api/logs.test.ts` (crear exitoso, duplicado, habit inexistente)
 
 ### API Routes - Estadísticas
-- [ ] Crear endpoint para estadísticas calculadas:
-    - [ ] Implementar GET `/api/habits/[id]/stats` en `src/app/api/habits/[id]/stats/route.ts`
-    - [ ] Integrar con funciones de `lib/calculations.ts` (compute-on-read)
-    - [ ] Agregar soporte para query params `from` y `to` (filtro temporal con Prisma)
-    - [ ] Retornar JSON con: `habitId, currentStreak, maxStreak, completionRate, nextExpectedDate, totalLogs`
-    - [ ] Crear tests de integración en `src/__tests__/app/api/stats.test.ts` (con logs, sin logs, con filtro temporal)
+- [x] Crear endpoint para estadísticas calculadas:
+    - [x] Implementar GET `/api/habits/[id]/stats` en `src/app/api/habits/[id]/stats/route.ts`
+    - [x] Integrar con funciones de `lib/calculations.ts` (compute-on-read)
+    - [x] Agregar soporte para query params `from` y `to` (filtro temporal con Prisma)
+    - [x] Retornar JSON con: `habitId, currentStreak, maxStreak, completionRate, nextExpectedDate, totalLogs`
+    - [x] Crear tests de integración en `src/__tests__/app/api/stats.test.ts` (con logs, sin logs, con filtro temporal)
 
 ---
 
 ## Fase 2: Data Fetching Layer
 
 ### Custom Hooks - Hábitos
-- [ ] Crear hook `useHabits` para CRUD de hábitos:
-    - [ ] Implementar SWR con key `/api/habits` en `src/hooks/useHabits.ts`
-    - [ ] Agregar función `createHabit()` con optimistic update (agregar a UI inmediatamente)
-    - [ ] Agregar función `deleteHabit()` con optimistic update (remover de UI inmediatamente)
-    - [ ] Configurar rollback automático en caso de error
-    - [ ] Crear tests con mock de fetch en `src/__tests__/hooks/useHabits.test.ts` (fetch exitoso, crear, eliminar, rollback)
+- [x] Crear hook `useHabits` para CRUD de hábitos:
+    - [x] Implementar SWR con key `/api/habits` en `src/hooks/useHabits.ts`
+    - [x] Agregar función `createHabit()` con optimistic update (agregar a UI inmediatamente)
+    - [x] Agregar función `deleteHabit()` con optimistic update (remover de UI inmediatamente)
+    - [x] Configurar rollback automático en caso de error
+    - [x] Crear tests con mock de fetch en `src/__tests__/hooks/useHabits.test.ts` (fetch exitoso, crear, eliminar, rollback)
 
 ### Custom Hooks - Check-ins
-- [ ] Crear hook `useHabitLogs` para registrar check-ins:
-    - [ ] Implementar función `createLog()` en `src/hooks/useHabitLogs.ts`
-    - [ ] Configurar POST a `/api/habits/[id]/logs` con indicador de loading
-    - [ ] Revalidar múltiples keys: `useHabits` y `useHabitStats` tras crear log
-    - [ ] Manejar error 409 (duplicado) con mensaje amigable
-    - [ ] Crear tests con mock en `src/__tests__/hooks/useHabitLogs.test.ts` (crear exitoso, duplicado, revalidación)
+- [x] Crear hook `useHabitLogs` para registrar check-ins:
+    - [x] Implementar función `createLog()` en `src/hooks/useHabitLogs.ts`
+    - [x] Configurar POST a `/api/habits/[id]/logs` con indicador de loading
+    - [x] Revalidar múltiples keys: `useHabits` y `useHabitStats` tras crear log
+    - [x] Manejar error 409 (duplicado) con mensaje amigable
+    - [x] Crear tests con mock en `src/__tests__/hooks/useHabitLogs.test.ts` (crear exitoso, duplicado, revalidación)
 
 ### Custom Hooks - Estadísticas
-- [ ] Crear hook `useHabitStats` para obtener estadísticas:
-    - [ ] Implementar SWR con key dinámica `/api/habits/${id}/stats?from=...&to=...` en `src/hooks/useHabitStats.ts`
-    - [ ] Agregar parámetros opcionales `from` y `to` (Date) para filtrado temporal
-    - [ ] Configurar revalidación automática on focus
-    - [ ] Crear tests con mock en `src/__tests__/hooks/useHabitStats.test.ts` (fetch exitoso, con filtro temporal, habit inexistente)
+- [x] Crear hook `useHabitStats` para obtener estadísticas:
+    - [x] Implementar SWR con key dinámica `/api/habits/${id}/stats?from=...&to=...` en `src/hooks/useHabitStats.ts`
+    - [x] Agregar parámetros opcionales `from` y `to` (Date) para filtrado temporal
+    - [x] Configurar revalidación automática on focus
+    - [x] Crear tests con mock en `src/__tests__/hooks/useHabitStats.test.ts` (fetch exitoso, con filtro temporal, habit inexistente)
 
 ### Configuración Global
-- [ ] Configurar SWR global en `src/app/layout.tsx`:
-    - [ ] Agregar `SWRConfig` provider envolviendo `{children}`
-    - [ ] Configurar `revalidateOnFocus: true` y `revalidateOnReconnect: true`
-    - [ ] Configurar `shouldRetryOnError: false` (evitar retry en 404/409)
-    - [ ] Crear fetcher global con manejo de errores JSON (lanzar error para status ≥400)
+- [x] Configurar SWR global en `src/app/layout.tsx`:
+    - [x] Agregar `SWRConfig` provider envolviendo `{children}`
+    - [x] Configurar `revalidateOnFocus: true` y `revalidateOnReconnect: true`
+    - [x] Configurar `shouldRetryOnError: false` (evitar retry en 404/409)
+    - [x] Crear fetcher global con manejo de errores JSON (lanzar error para status ≥400)
 
 ---
 
 ## Fase 3: UI Components
 
 ### Formularios
-- [ ] Crear componente `HabitForm`:
-    - [ ] Implementar Client Component en `src/components/HabitForm.tsx` con `'use client'`
-    - [ ] Agregar inputs: nombre (required), descripción (optional), frecuencia (radio: daily/weekly)
-    - [ ] Integrar validación con Zod schema de `lib/validations.ts`
-    - [ ] Conectar con `useHabits().createHabit` y mostrar loading state en botón
-    - [ ] Implementar reset form tras éxito y cerrar Dialog automáticamente
-    - [ ] Usar componentes shadcn/ui: `Dialog`, `Input`, `Label`, `Textarea`, `Button`
-    - [ ] Crear tests con RTL en `src/__tests__/components/HabitForm.test.tsx` (submit exitoso, validación, error de API)
+- [x] Crear componente `HabitForm`:
+    - [x] Implementar Client Component en `src/components/HabitForm.tsx` con `'use client'`
+    - [x] Agregar inputs: nombre (required), descripción (optional), frecuencia (radio: daily/weekly)
+    - [x] Integrar validación con Zod schema de `lib/validations.ts`
+    - [x] Conectar con `useHabits().createHabit` y mostrar loading state en botón
+    - [x] Implementar reset form tras éxito y cerrar Dialog automáticamente
+    - [x] Usar componentes shadcn/ui: `Dialog`, `Input`, `Label`, `Textarea`, `Button`
+    - [x] Crear tests con RTL en `src/__tests__/components/HabitForm.test.tsx` (submit exitoso, validación, error de API)
 
 ### Tarjetas de Hábito
-- [ ] Crear componente `HabitCard`:
-    - [ ] Implementar Client Component en `src/components/HabitCard.tsx`
-    - [ ] Mostrar: nombre, descripción truncada, frecuencia (Badge), racha actual
-    - [ ] Agregar botón check-in (Checkbox) llamando `useHabitLogs().createLog`
-    - [ ] Agregar botón "Ver detalles" con navegación a dashboard individual
-    - [ ] Agregar botón eliminar con Dialog de confirmación
-    - [ ] Implementar indicadores visuales: racha activa (🔥), sin racha (⚫)
-    - [ ] Usar componentes shadcn/ui: `Card`, `Badge`, `Checkbox`, `Button`
-    - [ ] Crear tests con RTL en `src/__tests__/components/HabitCard.test.tsx` (render, check-in, eliminar, navegación)
+- [x] Crear componente `HabitCard`:
+    - [x] Implementar Client Component en `src/components/HabitCard.tsx`
+    - [x] Mostrar: nombre, descripción truncada, frecuencia (Badge), racha actual
+    - [x] Agregar botón check-in (Checkbox) llamando `useHabitLogs().createLog`
+    - [x] Agregar botón "Ver detalles" con navegación a dashboard individual
+    - [x] Agregar botón eliminar con Dialog de confirmación
+    - [x] Implementar indicadores visuales: racha activa (🔥), sin racha (⚫)
+    - [x] Usar componentes shadcn/ui: `Card`, `Badge`, `Checkbox`, `Button`
+    - [x] Crear tests con RTL en `src/__tests__/components/HabitCard.test.tsx` (render, check-in, eliminar, navegación)
 
 ### Listas y Contenedores
-- [ ] Crear componente `HabitList`:
-    - [ ] Implementar Client Component en `src/components/HabitList.tsx`
-    - [ ] Consumir `useHabits()` y `useHabitStats()` para cada habit
-    - [ ] Implementar grid responsivo: 1 columna (mobile), 2 (tablet), 3 (desktop)
-    - [ ] Agregar estado vacío con mensaje y botón "Crear primer hábito"
-    - [ ] Agregar loading state con skeletons (Tailwind `animate-pulse`)
-    - [ ] Agregar error state con mensaje y botón "Reintentar"
-    - [ ] Crear tests con RTL en `src/__tests__/components/HabitList.test.tsx` (lista con hábitos, estado vacío, loading, error)
+- [x] Crear componente `HabitList`:
+    - [x] Implementar Client Component en `src/components/HabitList.tsx`
+    - [x] Consumir `useHabits()` y `useHabitStats()` para cada habit
+    - [x] Implementar grid responsivo: 1 columna (mobile), 2 (tablet), 3 (desktop)
+    - [x] Agregar estado vacío con mensaje y botón "Crear primer hábito"
+    - [x] Agregar loading state con skeletons (Tailwind `animate-pulse`)
+    - [x] Agregar error state con mensaje y botón "Reintentar"
+    - [x] Crear tests con RTL en `src/__tests__/components/HabitList.test.tsx` (lista con hábitos, estado vacío, loading, error)
 
 ### Visualización de Datos
 - [ ] Crear componente `HabitChart` para gráficos con Recharts:
@@ -174,78 +174,78 @@ Este plan descompone el desarrollo del MVP en **5 fases secuenciales** con **25 
 ## Fase 4: Integration & Polish
 
 ### Integración de Página Principal
-- [ ] Actualizar página principal en `src/app/page.tsx`:
-    - [ ] Reemplazar código starter de Next.js con aplicación completa
-    - [ ] Agregar header con título "Mis Hábitos" y botón "Crear Hábito" abriendo `HabitForm`
-    - [ ] Integrar `HabitList` como contenido principal
-    - [ ] Implementar layout responsivo con Tailwind container/padding
-    - [ ] Crear test E2E en `src/e2e/` (abrir app, ver lista, crear hábito)
+- [x] Actualizar página principal en `src/app/page.tsx`:
+    - [x] Reemplazar código starter de Next.js con aplicación completa
+    - [x] Agregar header con título "Mis Hábitos" y botón "Crear Hábito" abriendo `HabitForm`
+    - [x] Integrar `HabitList` como contenido principal
+    - [x] Implementar layout responsivo con Tailwind container/padding
+    - [x] Crear test E2E en `src/e2e/` (abrir app, ver lista, crear hábito)
 
 ### Estados de Carga y Error
-- [ ] Crear archivos especiales de Next.js para UX:
-    - [ ] Crear `src/app/loading.tsx` con skeleton de página completa (mismo grid que HabitList, `animate-pulse`)
-    - [ ] Crear `src/app/error.tsx` como Client Component con error boundary
-    - [ ] Implementar en error.tsx: mensaje amigable, botón "Intentar de nuevo", log a consola
-    - [ ] Validar manualmente simulando error en API
+- [x] Crear archivos especiales de Next.js para UX:
+    - [x] Crear `src/app/loading.tsx` con skeleton de página completa (mismo grid que HabitList, `animate-pulse`)
+    - [x] Crear `src/app/error.tsx` como Client Component con error boundary
+    - [x] Implementar en error.tsx: mensaje amigable, botón "Intentar de nuevo", log a consola
+    - [x] Validar manualmente simulando error en API
 
 ### SEO y Metadata
-- [ ] Optimizar metadata y SEO en `src/app/layout.tsx`:
-    - [ ] Actualizar export `metadata` con título: "Sistema de Seguimiento de Hábitos"
-    - [ ] Agregar descripción concisa del propósito del app
-    - [ ] Configurar Open Graph metadata (título, descripción, imagen)
-    - [ ] Configurar Twitter Card metadata
-    - [ ] Agregar `viewport` y `themeColor` configuration
-    - [ ] Crear/agregar favicon en `public/`
-    - [ ] Validar con Open Graph Debugger y Twitter Card Validator
+- [x] Optimizar metadata y SEO en `src/app/layout.tsx`:
+    - [x] Actualizar export `metadata` con título: "Sistema de Seguimiento de Hábitos"
+    - [x] Agregar descripción concisa del propósito del app
+    - [x] Configurar Open Graph metadata (título, descripción, imagen)
+    - [x] Configurar Twitter Card metadata
+    - [x] Agregar `viewport` y `themeColor` configuration
+    - [x] Crear/agregar favicon en `public/`
+    - [x] Validar con Open Graph Debugger y Twitter Card Validator
 
 ### Validación de Responsiveness
-- [ ] Auditoría y ajustes mobile-first:
-    - [ ] Probar en Chrome DevTools: iPhone SE (375px), iPad (768px), Desktop (1920px)
-    - [ ] Verificar breakpoints Tailwind: `sm:640px`, `md:768px`, `lg:1024px`
-    - [ ] Validar touch targets ≥44x44px en mobile (botones, checkboxes)
-    - [ ] Verificar texto legible sin zoom (mínimo 16px base)
-    - [ ] Validar gráficos con scroll horizontal si necesario
-    - [ ] Ejecutar Lighthouse Mobile audit (target score ≥90)
-    - [ ] Documentar breakpoints usados en README
+- [x] Auditoría y ajustes mobile-first:
+    - [x] Probar en Chrome DevTools: iPhone SE (375px), iPad (768px), Desktop (1920px)
+    - [x] Verificar breakpoints Tailwind: `sm:640px`, `md:768px`, `lg:1024px`
+    - [x] Validar touch targets ≥44x44px en mobile (botones, checkboxes)
+    - [x] Verificar texto legible sin zoom (mínimo 16px base)
+    - [x] Validar gráficos con scroll horizontal si necesario
+    - [x] Ejecutar Lighthouse Mobile audit (target score ≥90)
+    - [x] Documentar breakpoints usados en README
 
 ---
 
 ## Fase 5: Testing & Quality Assurance
 
 ### Tests Unitarios
-- [ ] Completar cobertura de unit tests (target ≥60%):
-    - [ ] Validar coverage de `lib/calculations.ts` (target 100%)
-    - [ ] Crear tests de Zod schemas en `lib/validations.ts` (success, fail, edge cases)
-    - [ ] Validar coverage de `lib/chartUtils.ts`
-    - [ ] Ejecutar `npm run test:coverage` y validar threshold
-    - [ ] Asegurar suite completa corre en <10 segundos
+- [x] Completar cobertura de unit tests (target ≥60%):
+    - [x] Validar coverage de `lib/calculations.ts` (target 100%)
+    - [x] Crear tests de Zod schemas en `lib/validations.ts` (success, fail, edge cases)
+    - [x] Validar coverage de `lib/chartUtils.ts`
+    - [x] Ejecutar `npm run test:coverage` y validar threshold
+    - [x] Asegurar suite completa corre en <10 segundos
 
 ### Tests de Componentes
-- [ ] Validar cobertura de component tests con RTL:
-    - [ ] Verificar tests de `HabitForm` (render, interacción, error)
-    - [ ] Verificar tests de `HabitCard` (render, check-in, eliminar)
-    - [ ] Verificar tests de `HabitList` (lista, vacío, loading, error)
-    - [ ] Verificar tests de `HabitChart` (render, datos vacíos)
-    - [ ] Verificar tests de `HabitDashboard` (render, cambio rango, error)
-    - [ ] Validar uso de queries de accesibilidad (`getByRole`, `getByLabelText`)
+- [x] Validar cobertura de component tests con RTL:
+    - [x] Verificar tests de `HabitForm` (render, interacción, error)
+    - [x] Verificar tests de `HabitCard` (render, check-in, eliminar)
+    - [x] Verificar tests de `HabitList` (lista, vacío, loading, error)
+    - [x] Verificar tests de `HabitChart` (render, datos vacíos)
+    - [x] Verificar tests de `HabitDashboard` (render, cambio rango, error)
+    - [x] Validar uso de queries de accesibilidad (`getByRole`, `getByLabelText`)
 
 ### Tests End-to-End
-- [ ] Crear tests E2E con Playwright para flujos críticos:
-    - [ ] Flujo 1 en `src/e2e/create-habit-flow.spec.ts`: Abrir app → Click "Crear Hábito" → Llenar form → Submit → Verificar en lista
-    - [ ] Flujo 2 en `src/e2e/checkin-flow.spec.ts`: Click checkbox check-in → Verificar racha actualizada → Refrescar página → Validar persistencia
-    - [ ] Flujo 3 en `src/e2e/dashboard-flow.spec.ts`: Click "Ver detalles" → Verificar métricas → Verificar gráfico → Cambiar rango temporal (7→30 días)
-    - [ ] Configurar setup (crear datos de test) y teardown (limpiar DB)
-    - [ ] Validar tests pasan en Chromium, Firefox, WebKit
+- [x] Crear tests E2E con Playwright para flujos críticos:
+    - [x] Flujo 1 en `src/e2e/create-habit-flow.spec.ts`: Abrir app → Click "Crear Hábito" → Llenar form → Submit → Verificar en lista
+    - [x] Flujo 2 en `src/e2e/checkin-flow.spec.ts`: Click checkbox check-in → Verificar racha actualizada → Refrescar página → Validar persistencia
+    - [x] Flujo 3 en `src/e2e/dashboard-flow.spec.ts`: Click "Ver detalles" → Verificar métricas → Verificar gráfico → Cambiar rango temporal (7→30 días)
+    - [x] Configurar setup (crear datos de test) y teardown (limpiar DB)
+    - [x] Validar tests pasan en Chromium, Firefox, WebKit
 
 ### Validación de Calidad
-- [ ] Verificar thresholds y estándares del proyecto:
-    - [ ] Ejecutar `npm run lint` sin errores
-    - [ ] Ejecutar `npm run type-check` sin errores TypeScript
-    - [ ] Verificar ningún archivo >500 líneas (script o revisión manual)
-    - [ ] Verificar componentes <150 líneas
-    - [ ] Validar pre-commit hooks funcionando (Husky + lint-staged)
-    - [ ] Actualizar `src/README.md` con instrucciones de desarrollo
-    - [ ] Crear `.env.example` si se usan variables de entorno
+- [x] Verificar thresholds y estándares del proyecto:
+    - [x] Ejecutar `npm run lint` sin errores
+    - [x] Ejecutar `npm run type-check` sin errores TypeScript
+    - [x] Verificar ningún archivo >500 líneas (script o revisión manual)
+    - [x] Verificar componentes <150 líneas
+    - [x] Validar pre-commit hooks funcionando (Husky + lint-staged)
+    - [x] Actualizar `src/README.md` con instrucciones de desarrollo
+    - [x] Crear `.env.example` si se usan variables de entorno
 
 ---
 
